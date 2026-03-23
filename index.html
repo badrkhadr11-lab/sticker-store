@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Store</title>
+</head>
+<body>
+
+<h1>Sticker Store</h1>
+
+<form id="add-product-form" onsubmit="addProduct(event)">
+    <input type="text" id="productName" placeholder="اسم المنتج" required>
+    <input type="number" id="productPrice" placeholder="السعر" required>
+    <input type="text" id="productIcon" placeholder="😎" required>
+    <button type="submit">إضافة</button>
+</form>
+
+<div id="products"></div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('products')) || [];
+
+function renderProducts() {
+    const container = document.getElementById('products');
+    container.innerHTML = '';
+
+    products.forEach((p, i) => {
+        container.innerHTML += `
+            <div>
+                <span>${p.icon}</span>
+                <b>${p.name}</b>
+                <span>${p.price} جنيه</span>
+                <button onclick="deleteProduct(${i})">حذف</button>
+            </div>
+        `;
+    });
+}
+
+function addProduct(e) {
+    e.preventDefault();
+
+    const product = {
+        name: document.getElementById('productName').value,
+        price: document.getElementById('productPrice').value,
+        icon: document.getElementById('productIcon').value
+    };
+
+    products.push(product);
+    localStorage.setItem('products', JSON.stringify(products));
+
+    document.getElementById('add-product-form').reset();
+    renderProducts();
+}
+
+function deleteProduct(index) {
+    products.splice(index, 1);
+    localStorage.setItem('products', JSON.stringify(products));
+    renderProducts();
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
